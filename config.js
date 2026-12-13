@@ -6,7 +6,7 @@
 // Leave empty to run in no-key mode: sign-in still works, the consent screen
 // shows the site hostname instead of the app name.
 window.DESIGN_DARBAAR_CONFIG = {
-  APP_KEY: "",
+  APP_KEY: "pk_DqS0h5dWaeBRoauz",
   // Optional: override the OAuth redirect URI. Leave empty to use the current
   // page URL (origin + path), which is what you register on the App Key.
   REDIRECT_URI: "",
