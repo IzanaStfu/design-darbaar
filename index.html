@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design Darbaar — AI Poster &amp; Menu Cover Studio</title>
+<meta name="description" content="Generate menu covers, restaurant posters, logos, Instagram posts, wedding invite art and product shots with Pollinations AI. You pay with your own Pollen.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 5 L95 50 L50 95 L5 50 Z' fill='%23c9a45c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">◆</span>
+    <div>
+      <h1>Design Darbaar</h1>
+      <p>AI Poster &amp; Menu Cover Studio</p>
+    </div>
+  </div>
+  <div class="auth-box">
+    <span id="auth-status" class="auth-status">Not connected</span>
+    <button id="connect-btn" class="btn btn-gold" type="button">Connect with Pollinations</button>
+    <button id="disconnect-btn" class="btn btn-ghost hidden" type="button">Disconnect</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="panel controls" aria-label="Design controls">
+    <h2>1 · Pick a design</h2>
+    <div id="presets" class="presets" role="radiogroup" aria-label="Design preset"></div>
+
+    <h2>2 · Describe it</h2>
+    <label class="field-label" for="subject">Subject / business name &amp; details</label>
+    <textarea id="subject" rows="3" placeholder="e.g. Barkat Darbaar, Lucknowi Awadhi fine-dine restaurant, kebabs and mandi"></textarea>
+
+    <label class="field-label" for="style">Style</label>
+    <select id="style">
+      <option value="premium luxury, rich maroon and antique gold, ornate Mughal arch motifs, elegant serif typography feel">Awadhi luxury — maroon &amp; gold</option>
+      <option value="warm cream parchment, sepia brown ink illustration, heritage vintage print">Heritage parchment — sepia ink</option>
+      <option value="minimal modern, lots of negative space, clean sans-serif typography feel, soft shadows">Minimal modern</option>
+      <option value="bold streetwear poster, high contrast, dramatic lighting, vivid colours">Bold &amp; vivid</option>
+      <option value="dark moody candlelight, cinematic, brass and deep green tones">Dark candlelight</option>
+      <option value="bright airy pastel, soft daylight, fresh and clean">Bright pastel</option>
+    </select>
+
+    <div class="row">
+      <div class="col">
+        <label class="field-label" for="size">Size</label>
+        <select id="size"></select>
+      </div>
+      <div class="col">
+        <label class="field-label" for="model">Image model</label>
+        <select id="model">
+          <option value="black-forest-labs/flux.1-schnell">FLUX.1 Schnell — cheapest (~0.002 Pollen)</option>
+          <option value="tongyi-mai/z-image-turbo">Z-Image Turbo (~0.004 Pollen)</option>
+          <option value="black-forest-labs/flux.2-klein-4b">FLUX.2 Klein 4B (~0.005 Pollen)</option>
+          <option value="black-forest-labs/flux.1.1-pro">FLUX.1.1 Pro — premium (~0.03 Pollen)</option>
+        </select>
+      </div>
+    </div>
+
+    <label class="field-label" for="prompt">Final prompt <span class="hint">(editable — Enhance rewrites it with a text model)</span></label>
+    <textarea id="prompt" rows="4"></textarea>
+
+    <div class="actions">
+      <button id="enhance-btn" class="btn btn-ghost" type="button">✦ Enhance prompt</button>
+      <button id="generate-btn" class="btn btn-gold btn-big" type="button">Generate design</button>
+    </div>
+    <p id="cost-note" class="hint">Generation spends your own Pollen balance via Pollinations Pay. You approve the budget and expiry when you connect, and can revoke access anytime in your Pollinations dashboard.</p>
+    <p id="setup-note" class="setup-note hidden"></p>
+    <p id="error" class="error hidden" role="alert"></p>
+  </section>
+
+  <section class="panel stage" aria-label="Result">
+    <h2>Your design</h2>
+    <div id="stage-box" class="stage-box">
+      <div id="stage-empty" class="stage-empty">
+        <span class="stage-ornament" aria-hidden="true">✦ ◆ ✦</span>
+        <p>Connect your Pollinations account, pick a preset, and generate.<br>Your artwork appears here, ready to download.</p>
+      </div>
+      <div id="stage-loading" class="stage-loading hidden">
+        <div class="spinner" aria-hidden="true"></div>
+        <p id="loading-text">Generating…</p>
+      </div>
+      <img id="result-img" class="hidden" alt="Generated design">
+    </div>
+    <div class="actions">
+      <button id="download-btn" class="btn btn-gold hidden" type="button">Download PNG</button>
+      <button id="variation-btn" class="btn btn-ghost hidden" type="button">New variation</button>
+    </div>
+
+    <h2 class="history-title">History <span class="hint">(saved in this browser)</span></h2>
+    <div id="history" class="history"></div>
+    <p id="history-empty" class="hint">Nothing generated yet.</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <a href="https://pollinations.ai" target="_blank" rel="noopener">
+    <img src="badge-made-with.svg" alt="Made with pollinations.ai" width="174" height="20">
+  </a>
+  <p>Design Darbaar runs entirely in your browser. Your Pollinations key is kept in this tab's session storage and is only sent to Pollinations. Built by Talib Tariq, Lucknow.</p>
+</footer>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

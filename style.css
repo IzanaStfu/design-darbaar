@@ -1,0 +1,71 @@
+:root{
+  --bg:#14090d; --panel:#1f0f16; --panel2:#2a1420; --line:#4a2436;
+  --gold:#c9a45c; --gold2:#e9cf92; --ivory:#f4e8cf; --muted:#c8a98f;
+  --red:#e0786a; --radius:14px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#3d1220 0%,var(--bg) 60%);
+  color:var(--ivory);font-family:Georgia,'Times New Roman',serif;min-height:100vh}
+.hidden{display:none!important}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+  padding:18px 28px;border-bottom:1px solid var(--line)}
+.brand{display:flex;gap:14px;align-items:center}
+.brand-mark{color:var(--gold);font-size:30px}
+.brand h1{margin:0;font-size:28px;letter-spacing:1px;color:var(--gold2)}
+.brand p{margin:2px 0 0;color:var(--muted);font-style:italic;font-size:14px}
+.auth-box{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.auth-status{color:var(--muted);font-size:14px}
+.auth-status.on{color:#9fd89f}
+.btn{font-family:inherit;cursor:pointer;border-radius:999px;padding:10px 20px;font-size:15px;
+  border:1px solid var(--gold);transition:transform .08s,background .15s}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.5;cursor:wait}
+.btn-gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2a1608;font-weight:bold;border-color:var(--gold2)}
+.btn-ghost{background:transparent;color:var(--gold2)}
+.btn-ghost:hover{background:var(--panel2)}
+.btn-big{padding:13px 30px;font-size:17px}
+.layout{display:grid;grid-template-columns:minmax(340px,480px) 1fr;gap:22px;
+  max-width:1280px;margin:0 auto;padding:24px 28px}
+.panel{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);
+  border-radius:var(--radius);padding:22px}
+.panel h2{color:var(--gold2);font-size:19px;margin:20px 0 12px;letter-spacing:.5px}
+.panel h2:first-child{margin-top:0}
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.preset{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;
+  cursor:pointer;text-align:left;color:var(--ivory);font-family:inherit}
+.preset:hover{border-color:var(--gold)}
+.preset.active{border-color:var(--gold2);background:#38202c;box-shadow:0 0 0 1px var(--gold2)}
+.preset .p-icon{font-size:20px;color:var(--gold)}
+.preset .p-name{display:block;font-size:16px;margin:4px 0 2px;color:var(--gold2)}
+.preset .p-desc{display:block;font-size:12.5px;color:var(--muted);line-height:1.35}
+.field-label{display:block;margin:14px 0 6px;font-size:14px;color:var(--gold2)}
+.hint{color:var(--muted);font-size:12.5px;font-style:italic}
+textarea,select{width:100%;background:#170b11;color:var(--ivory);border:1px solid var(--line);
+  border-radius:10px;padding:11px 12px;font-family:inherit;font-size:15px;line-height:1.45}
+textarea:focus,select:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.row{display:flex;gap:12px}.col{flex:1}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.error{color:var(--red);background:#33141a;border:1px solid #6e2a33;border-radius:10px;padding:11px 14px}
+.setup-note{color:var(--muted);font-size:13px;border:1px dashed var(--line);border-radius:10px;padding:10px 12px}
+.stage-box{border:1px dashed var(--line);border-radius:var(--radius);min-height:420px;
+  display:flex;align-items:center;justify-content:center;background:#170b11;overflow:hidden}
+.stage-empty,.stage-loading{text-align:center;color:var(--muted);padding:40px 24px;line-height:1.6}
+.stage-ornament{color:var(--gold);letter-spacing:8px;font-size:18px}
+#result-img{max-width:100%;max-height:72vh;display:block}
+.spinner{width:46px;height:46px;margin:0 auto 16px;border-radius:50%;
+  border:4px solid var(--line);border-top-color:var(--gold);animation:spin 0.9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.history-title{margin-top:28px}
+.history{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.history figure{margin:0;cursor:pointer}
+.history img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.history img:hover{border-color:var(--gold2)}
+.history figcaption{font-size:11px;color:var(--muted);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.footer{text-align:center;padding:26px 20px 40px;color:var(--muted);font-size:13.5px;line-height:1.6}
+.footer img{vertical-align:middle}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;padding:16px}
+  .topbar{padding:16px}
+  .presets{grid-template-columns:1fr 1fr}
+  .stage-box{min-height:300px}
+}
